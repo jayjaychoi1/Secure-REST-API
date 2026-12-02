@@ -1,4 +1,4 @@
-# tests/test_auth.py
+#tests/test_auth.py
 NEW_USER = {"email": "ada@example.com", "password": "secret123", "full_name": "Ada Lovelace"}
 
 
@@ -7,7 +7,7 @@ def test_register_creates_user(client):
     assert resp.status_code == 201
     body = resp.json()
     assert body["email"] == NEW_USER["email"]
-    assert "hashed_password" not in body          # never leak the hash
+    assert "hashed_password" not in body          #never leak the hash
 
 
 def test_register_duplicate_email_is_409(client):

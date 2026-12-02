@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker #session maker makes a
 
 load_dotenv() #variables from env file becomes available to use 
 
-DATABASE_URL = os.environ["DATABASE_URL"]   # e.g. postgresql://user:pass@localhost:5432/store
+DATABASE_URL = os.environ["DATABASE_URL"]   #e.g. postgresql://user:pass@localhost:5432/store
 engine = create_engine(DATABASE_URL, pool_pre_ping=True) #checks connection before use
 SessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=engine) #factory that is used to make a db connection. 
 Base = declarative_base() #base class for ORM models. sqlalchemy know which models corresponds to which class

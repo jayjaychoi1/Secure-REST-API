@@ -1,4 +1,4 @@
-# tests/conftest.py
+#tests/conftest.py
 import os
 
 import pytest
@@ -22,7 +22,7 @@ TestSessionLocal = sessionmaker(autoflush=False, autocommit=False, bind=test_eng
 
 @pytest.fixture
 def db_session():
-    # Fresh, empty tables for every test, so tests never depend on each other
+    #Fresh, empty tables for every test, so tests never depend on each other
     Base.metadata.create_all(bind=test_engine)
     session = TestSessionLocal()
     yield session
